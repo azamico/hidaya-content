@@ -97,6 +97,24 @@ Hidaya is a commercial app (free download, one-week trial, then subscription or 
 - **How we comply:** the Sources screen credits GeoNames with a link and the CC BY 4.0 licence.
 - **Pack:** `cities.sqlite`.
 
+## 2a. Tafsir: QuranEnc
+
+- **Source:** QuranEnc.com (Rowad Translation Center), fetched a surah at a time from its API (`https://quranenc.com/api/v1/translation/sura/<key>/<surah>`): At-Tafsir Al-Muyassar (`arabic_moyassar`), Al-Mukhtasar in Interpreting the Noble Quran (`arabic_mokhtasar`) and its translations in 17 languages (`<language>_mokhtasar`: French, Spanish, Italian, Bosnian, Chinese, Japanese, Turkish, Azerbaijani, Uzbek, Thai, Indonesian, Persian, Pashto, Hindi, Bengali, Malayalam, Tamil). Tafsir As-Sa'di and its Urdu translation are on QuranEnc's site but not served by its API; they are added once QuranEnc sends the files.
+- **Licence:** QuranEnc offers these for reading on its site, not as downloadable files, so its general republishing terms (§2) don't cover them on their own. Azam has permission from QuranEnc (Rowad Translation Center) to use them (DECISIONS #15, confirmed 23 Nov 2026). The text is shown verbatim, credited to its author and QuranEnc, and listed on the Sources screen.
+- **Packs:** `tafsir-<key>.sqlite` (download), one row per ayah.
+
+## 2b. Tafsir online: Quran.com (Quran Foundation)
+
+- **Source:** Quran Foundation's Content API (`apis.quran.foundation`, the API behind Quran.com), English and Urdu tafsirs, read online when the person opens one (DECISIONS #31). Registered as Infiniventure LLC (client "Hidaya").
+- **Licence:** Quran Foundation's API Terms of Use: content may be shown inside the app, credited to Quran.com, but not redistributed or stored as downloadable packs. Nothing is bundled or published by the content pipeline; the app fetches one ayah's explanation at a time through Hidaya's relay (`relay/`), which keeps the Client Secret off the phone and caches answers for a day.
+- **Shown:** unchanged (HTML reduced to paragraphs), credited to the tafsir, its author and Quran.com under the text and on the Sources screen.
+
+## 5a. Mosque locations: OpenStreetMap
+
+- **Source:** OpenStreetMap (https://www.openstreetmap.org), every `amenity=place_of_worship` + `religion=muslim` node, way (centre of its outline) and relation (centre), from a snapshot in `content/sources/osm/` taken now and then by the "OpenStreetMap snapshot" workflow (`.github/workflows/osm-snapshot.yml`), which streams the weekly planet file from an official OpenStreetMap mirror (https://wiki.openstreetmap.org/wiki/Planet.osm) through osmium. The pack meta records the snapshot date. The app never queries OpenStreetMap; it downloads the 10° tile it needs and searches it on the phone (DECISIONS #27).
+- **Licence:** © OpenStreetMap contributors, Open Database License (ODbL) 1.0 (https://www.openstreetmap.org/copyright). The tile packs are a derived database and are published under ODbL 1.0 too; the app credits "© OpenStreetMap contributors" on the mosque list and on the Sources screen.
+- **Packs:** `mosques-<tile>.sqlite` (download), e.g. `mosques-n20e050.sqlite` for 20–30°N, 50–60°E.
+
 ## 6. Fonts
 
 All bundled from `design/fonts/` (from github.com/google/fonts at commit `29b4ec6`) under the SIL Open Font License 1.1, which allows bundling in commercial apps. The licence text for each is in `design/fonts/OFL-*.txt` and is shipped with the app.
@@ -137,12 +155,13 @@ Generated from the built packs by `node content/scripts/licenses.mjs`. Don't edi
 <!-- generated:packs:start -->
 | Pack | Content | Source and version | Size | Bundled |
 |---|---|---|---|---|
+| `mosques-<tile>.sqlite` (206 tiles) | Mosques: 293847 locations in 10° tiles | OpenStreetMap snapshot 2026-11-16 (ODbL 1.0) | 29.5 MB in all | download |
 | `adhkar.sqlite` | adhkar | hisnmuslim.com | 0.3 MB | yes |
 | `cities.sqlite` | Cities (population ≥ 15,000) | GeoNames snapshot 2026-11-14T03:44:34 | 7.2 MB | yes |
 | `daily-hadith.json` | Daily-hadith pool: 618 HadeethEnc ids, not yet reviewed | built from HadeethEnc packs + `daily-hadith-allowlist.json` | 0.0 MB | yes |
 | `hadeethenc-ar.sqlite` | Daily hadith (ar) | HadeethEnc, file dated 2026-10-14T13:50:10 | 12.4 MB | yes |
 | `hadeethenc-az.sqlite` | Daily hadith (az) | HadeethEnc, file dated 2026-06-02T19:01:28 | 1.7 MB | download |
-| `hadeethenc-bn.sqlite` | Daily hadith (bn) | HadeethEnc, file dated 2026-11-13T00:36:14 | 12.2 MB | download |
+| `hadeethenc-bn.sqlite` | Daily hadith (bn) | HadeethEnc, file dated 2026-11-20T00:40:54 | 12.2 MB | download |
 | `hadeethenc-bs.sqlite` | Daily hadith (bs) | HadeethEnc, file dated 2026-10-02T00:35:02 | 5.8 MB | download |
 | `hadeethenc-de.sqlite` | Daily hadith (de) | HadeethEnc, file dated 2026-09-25T00:34:32 | 2.1 MB | download |
 | `hadeethenc-en.sqlite` | Daily hadith (en) | HadeethEnc, file dated 2026-06-02T17:54:32 | 6.3 MB | yes |
@@ -215,8 +234,28 @@ Generated from the built packs by `node content/scripts/licenses.mjs`. Don't edi
 | `hadith-tirmidhi-id.sqlite` | hadith-translation | fawazahmed0/hadith-api | 5.0 MB | download |
 | `hadith-tirmidhi-tr.sqlite` | hadith-translation | fawazahmed0/hadith-api | 4.1 MB | download |
 | `hadith-tirmidhi-ur.sqlite` | hadith-translation | fawazahmed0/hadith-api | 6.3 MB | download |
+| `qaida.json` | Qaida Noorani: 12 lessons, 523 items; not yet reviewed | `qaida.json` + words copied from the Quran pack | 0.0 MB | yes |
 | `quran.sqlite` | Quran Arabic (Uthmani, Simple), metadata, search index | Tanzil text v1.1, metadata v1.0 | 4.5 MB | yes |
-| `reading-lists.json` | Daily-hadith pool: undefined HadeethEnc ids, not yet reviewed | built from HadeethEnc packs + `daily-hadith-allowlist.json` | 0.0 MB | yes |
+| `reading-lists.json` | Reading lists: 11 dua groups (47 refs), an-Nawawi's 42, the 99 Names; not yet reviewed | references into the Quran and HadeethEnc packs + `reading-lists.json`, `asma-ul-husna.json` | 0.0 MB | yes |
+| `tafsir-arabic_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (ar) | QuranEnc `arabic_mokhtasar` (API, by surah) | 2.0 MB | download |
+| `tafsir-arabic_moyassar.sqlite` | Tafsir: At-Tafsir Al-Muyassar (ar) | QuranEnc `arabic_moyassar` (API, by surah) | 2.7 MB | download |
+| `tafsir-azeri_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (az) | QuranEnc `azeri_mokhtasar` (API, by surah) | 2.2 MB | download |
+| `tafsir-bengali_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (bn) | QuranEnc `bengali_mokhtasar` (API, by surah) | 5.0 MB | download |
+| `tafsir-bosnian_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (bs) | QuranEnc `bosnian_mokhtasar` (API, by surah) | 1.8 MB | download |
+| `tafsir-chinese_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (zh) | QuranEnc `chinese_mokhtasar` (API, by surah) | 1.4 MB | download |
+| `tafsir-french_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (fr) | QuranEnc `french_mokhtasar` (API, by surah) | 2.0 MB | download |
+| `tafsir-hindi_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (hi) | QuranEnc `hindi_mokhtasar` (API, by surah) | 5.2 MB | download |
+| `tafsir-indonesian_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (id) | QuranEnc `indonesian_mokhtasar` (API, by surah) | 2.3 MB | download |
+| `tafsir-italian_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (it) | QuranEnc `italian_mokhtasar` (API, by surah) | 1.9 MB | download |
+| `tafsir-japanese_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (ja) | QuranEnc `japanese_mokhtasar` (API, by surah) | 2.1 MB | download |
+| `tafsir-malayalam_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (ml) | QuranEnc `malayalam_mokhtasar` (API, by surah) | 7.0 MB | download |
+| `tafsir-pashto_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (ps) | QuranEnc `pashto_mokhtasar` (API, by surah) | 3.1 MB | download |
+| `tafsir-persian_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (fa) | QuranEnc `persian_mokhtasar` (API, by surah) | 2.9 MB | download |
+| `tafsir-spanish_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (es) | QuranEnc `spanish_mokhtasar` (API, by surah) | 1.9 MB | download |
+| `tafsir-tamil_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (ta) | QuranEnc `tamil_mokhtasar` (API, by surah) | 6.1 MB | download |
+| `tafsir-thai_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (th) | QuranEnc `thai_mokhtasar` (API, by surah) | 6.2 MB | download |
+| `tafsir-turkish_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (tr) | QuranEnc `turkish_mokhtasar` (API, by surah) | 2.0 MB | download |
+| `tafsir-uzbek_mokhtasar.sqlite` | Tafsir: Al-Mukhtasar in Interpreting the Noble Quran (uz) | QuranEnc `uzbek_mokhtasar` (API, by surah) | 3.1 MB | download |
 | `tr-az-azeri_musayev.sqlite` | Ali Khan Musayev (az) | QuranEnc `azeri_musayev` v1.0.4-xml.1 | 1.7 MB | download |
 | `tr-bs-bosnian_rwwad.sqlite` | Rowwad Translation Centre (bs) | QuranEnc `bosnian_rwwad` v2.0.4-xml.1 | 1.5 MB | download |
 | `tr-de-german_bubenheim.sqlite` | Frank Bubenheim (de) | QuranEnc `german_bubenheim` v1.1.5-xml.1 | 1.6 MB | download |

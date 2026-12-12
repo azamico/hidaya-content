@@ -1,28 +1,48 @@
 # Hidaya privacy policy
 
-_Last updated: 16 November 2026_
+_Last updated: 12 December 2026_
 
 Hidaya is made by Infiniventure LLC. This policy covers the Hidaya apps for iPhone and Android.
 
 ## The short version
 
-Hidaya collects no data. There are no accounts, no analytics, no advertising and no tracking. Everything you do in the
-app stays on your phone.
+Hidaya collects no data. There are no accounts, no analytics, no advertising and no tracking. Almost everything you
+do in the app stays on your phone. A few features fetch things from the internet when you use them; each is listed
+below, with exactly what it sends. None of them sends your name, your settings or anything you have saved.
 
 ## What stays on your phone
 
 - **Location.** If you choose automatic location, Hidaya reads your approximate location to work out prayer times and
   the Qibla direction, and names it after the nearest city using a list built into the app. If you turn on "Update when
-  I travel", the phone checks your location in the background for the same purpose. Your location is never sent
-  anywhere.
+  I travel", the phone checks your location in the background for the same purpose. Your location is not sent
+  anywhere, except for the iPhone's nearby mosques search described below.
 - **Your settings and reading data**: prayer settings, bookmarks, notes, highlights, khatm progress, the prayer
   tracker, tasbih counts and similar. They are stored only on your phone (and in your device backups, which Apple or
   Google keep for you under your own account).
 
+## Nearby mosques
+
+- **iPhone:** the list is a search of Apple Maps. While the list is open, Apple receives the area to search (around
+  your location, or around the place chosen for prayer times) and returns the mosques there, under Apple's privacy
+  policy. Hidaya keeps nothing from the search.
+- **Android:** mosques come from OpenStreetMap map packs that are downloaded once and searched on your phone. A pack
+  covers a large region (about 1,000 km across); like any download, the file name shows which region. Your exact
+  location never leaves the phone.
+- **"Search in Google Maps"** opens Google Maps with a search for mosques. Hidaya sends it no location; Google Maps
+  finds mosques around you itself, under Google's privacy policy.
+
+## Online tafsir
+
+English and Urdu tafsir come from Quran.com (Quran Foundation) when you open them. The request goes through a small
+server run for Hidaya on Cloudflare, which asks Quran.com on the app's behalf. It contains only which tafsir and which
+ayah you opened. As with any web request, the server and Cloudflare can see your phone's internet (IP) address; Hidaya
+does not store it or anything else about you, and Quran.com sees only the server's request, not your phone. The other
+tafsirs are downloaded packs, read on your phone.
+
 ## What the app downloads
 
-- **Content packs**: Quran translations and hadith collections you choose to download come from a public file host
-  (GitHub). The request contains only the file name, like any web download; nothing about you is sent.
+- **Content packs**: Quran translations, tafsirs, hadith collections and map packs you choose to download come from a
+  public file host (GitHub). The request contains only the file name, like any web download; nothing about you is sent.
 - **Gold, silver and exchange rates**: when you open the zakat calculator, it downloads one small public file with the
   day's prices from the same file host (GitHub). Nothing about you or your amounts is sent; the calculation happens on
   your phone.
@@ -32,8 +52,8 @@ app stays on your phone.
 ## Purchases
 
 The free trial is counted on your phone. Purchases of Hidaya Premium (the monthly and yearly subscriptions and the
-lifetime purchase) are handled entirely by the App Store or Google Play under your Apple or Google account. Hidaya never sees your payment details and
-has no server.
+lifetime purchase) are handled entirely by the App Store or Google Play under your Apple or Google account. Hidaya
+has no accounts and never sees your payment details.
 
 ## Permissions
 
