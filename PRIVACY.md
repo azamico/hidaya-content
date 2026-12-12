@@ -1,6 +1,6 @@
 # Hidaya privacy policy
 
-_Last updated: 12 December 2026_
+_Last updated: 13 December 2026_
 
 Hidaya is made by Infiniventure LLC. This policy covers the Hidaya apps for iPhone and Android.
 
@@ -31,13 +31,17 @@ below, with exactly what it sends. None of them sends your name, your settings o
 - **"Search in Google Maps"** opens Google Maps with a search for mosques. Hidaya sends it no location; Google Maps
   finds mosques around you itself, under Google's privacy policy.
 
-## Online tafsir
+## Online tafsir and Qaida recordings
 
 English and Urdu tafsir come from Quran.com (Quran Foundation) when you open them. The request goes through a small
 server run for Hidaya on Cloudflare, which asks Quran.com on the app's behalf. It contains only which tafsir and which
 ayah you opened. As with any web request, the server and Cloudflare can see your phone's internet (IP) address; Hidaya
 does not store it or anything else about you, and Quran.com sees only the server's request, not your phone. The other
 tafsirs are downloaded packs, read on your phone.
+
+In the Qaida Noorani lessons, tapping a Quran word asks the same server which recording belongs to it and then plays
+the word from Quran.com's audio server; tapping an ayah plays it from EveryAyah. Each sees an ordinary request for one
+audio file, with your phone's internet address, and nothing else about you.
 
 ## What the app downloads
 
